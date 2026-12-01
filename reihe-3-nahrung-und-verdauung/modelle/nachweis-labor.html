@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modell: Das Nährstofflabor – Biologie Klasse 6</title>
+  <meta name="description" content="Lebensmittel testen und ein Protokoll führen">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/reihe3.js" defer></script>
+</head>
+<body class="reihe-3">
+  <header class="kopf">
+    <div class="huelle">
+      <a class="marke" href="../../index.html"><svg class="ill" viewBox="0 0 40 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="s f-gruen" d="M8 30 C 4 18, 12 6, 22 5 C 34 4, 38 16, 33 26 C 29 34, 14 36, 8 30 Z"/><path class="s2 k-gruen" fill="none" d="M10 31 C 16 24, 22 18, 30 10"/><circle class="s f-rosa-tief" cx="30" cy="30" r="6"/></svg>Biologie Klasse 6</a>
+      <nav aria-label="Brotkrümel"><ol class="pfad"><li><a href="../index.html">Nahrung und Verdauung</a></li><li aria-current="page">Modell</li></ol></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+
+<article class="spalte lerntext">
+  <div class="uebung-kopf"><svg class="ill symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(20 4) rotate(0) scale(0.75)"><path class="f-blau-weich" d="M-10 20 V 52 A 10 10 0 0 0 10 52 V 20 Z"/><path class="s" fill="none" d="M-12 -10 H -10 V 52 A 10 10 0 0 0 10 52 V -10 H 12"/></g><g transform="translate(46 30) rotate(0) scale(0.6)"><rect class="s f-weiss" x="-6" y="-40" width="12" height="70" rx="2"/><rect class="s2 f-gruen" x="-6" y="18" width="12" height="12"/></g></svg><h1>Modell: Das Nährstofflabor</h1></div>
+  
+<p class="lead">Im virtuellen Labor testest du Lebensmittel auf Stärke, Traubenzucker, Fett und Eiweiß. Wähle ein Lebensmittel und einen Nachweis und führe den Versuch durch. Die Ergebnisse landen in deiner Protokolltabelle.</p>
+<div class="modell" id="lb">
+  <p class="legende">1. Lebensmittel wählen</p>
+  <div class="wahl" role="group" aria-label="Lebensmittel wählen"><button type="button" data-lm="kartoffel" aria-pressed="true">Kartoffel</button><button type="button" data-lm="nudeln" aria-pressed="false">Nudeln (gekocht)</button><button type="button" data-lm="traubensaft" aria-pressed="false">Traubensaft</button><button type="button" data-lm="apfel" aria-pressed="false">Apfel</button><button type="button" data-lm="butter" aria-pressed="false">Butter</button><button type="button" data-lm="walnuss" aria-pressed="false">Walnuss</button><button type="button" data-lm="eiklar" aria-pressed="false">Eiklar</button><button type="button" data-lm="milch" aria-pressed="false">Milch</button><button type="button" data-lm="wasser" aria-pressed="false">Wasser (Blindprobe)</button></div>
+  <p class="legende">2. Nachweis wählen</p>
+  <div class="wahl" role="group" aria-label="Nachweis wählen"><button type="button" data-test="staerke" aria-pressed="true">Stärke: Iod-Lösung</button><button type="button" data-test="zucker" aria-pressed="false">Traubenzucker: Teststreifen</button><button type="button" data-test="fett" aria-pressed="false">Fett: Fettfleckprobe</button><button type="button" data-test="eiweiss" aria-pressed="false">Eiweiß: Teststreifen</button></div>
+  <div class="knopfreihe"><button type="button" class="knopf" id="lb-los">Versuch durchführen</button></div>
+  <svg id="lb-bild" class="ill" viewBox="0 0 520 200" role="img" aria-label="Versuchsaufbau"></svg>
+  <p id="lb-text" class="schritt-text" aria-live="polite">Wähle ein Lebensmittel und einen Nachweis.</p>
+  <h3>Protokoll</h3>
+  <div class="tabelle-scroll"><table class="lb-tabelle" id="lb-tabelle"><thead><tr><th>Lebensmittel</th><th>Stärke</th><th>Traubenzucker</th><th>Fett</th><th>Eiweiß</th></tr></thead><tbody><tr><th>Kartoffel</th><td data-lm="kartoffel" data-test="staerke"></td><td data-lm="kartoffel" data-test="zucker"></td><td data-lm="kartoffel" data-test="fett"></td><td data-lm="kartoffel" data-test="eiweiss"></td></tr><tr><th>Nudeln (gekocht)</th><td data-lm="nudeln" data-test="staerke"></td><td data-lm="nudeln" data-test="zucker"></td><td data-lm="nudeln" data-test="fett"></td><td data-lm="nudeln" data-test="eiweiss"></td></tr><tr><th>Traubensaft</th><td data-lm="traubensaft" data-test="staerke"></td><td data-lm="traubensaft" data-test="zucker"></td><td data-lm="traubensaft" data-test="fett"></td><td data-lm="traubensaft" data-test="eiweiss"></td></tr><tr><th>Apfel</th><td data-lm="apfel" data-test="staerke"></td><td data-lm="apfel" data-test="zucker"></td><td data-lm="apfel" data-test="fett"></td><td data-lm="apfel" data-test="eiweiss"></td></tr><tr><th>Butter</th><td data-lm="butter" data-test="staerke"></td><td data-lm="butter" data-test="zucker"></td><td data-lm="butter" data-test="fett"></td><td data-lm="butter" data-test="eiweiss"></td></tr><tr><th>Walnuss</th><td data-lm="walnuss" data-test="staerke"></td><td data-lm="walnuss" data-test="zucker"></td><td data-lm="walnuss" data-test="fett"></td><td data-lm="walnuss" data-test="eiweiss"></td></tr><tr><th>Eiklar</th><td data-lm="eiklar" data-test="staerke"></td><td data-lm="eiklar" data-test="zucker"></td><td data-lm="eiklar" data-test="fett"></td><td data-lm="eiklar" data-test="eiweiss"></td></tr><tr><th>Milch</th><td data-lm="milch" data-test="staerke"></td><td data-lm="milch" data-test="zucker"></td><td data-lm="milch" data-test="fett"></td><td data-lm="milch" data-test="eiweiss"></td></tr><tr><th>Wasser (Blindprobe)</th><td data-lm="wasser" data-test="staerke"></td><td data-lm="wasser" data-test="zucker"></td><td data-lm="wasser" data-test="fett"></td><td data-lm="wasser" data-test="eiweiss"></td></tr></tbody></table></div>
+  <p class="legende">+ = Nährstoff nachgewiesen, − = nicht nachgewiesen. Die Auswertung kannst du ansehen, wenn deine Tabelle vollständig ist.</p>
+  <div class="knopfreihe"><button type="button" class="knopf leise" id="lb-auswertung" disabled>Auswertung ansehen</button></div>
+  <div id="lb-ergebnis" hidden></div>
+</div>
+<script type="application/json" id="lb-daten">{"lm": {"kartoffel": {"name": "Kartoffel", "erg": [1, 0, 0, 0]}, "nudeln": {"name": "Nudeln (gekocht)", "erg": [1, 0, 0, 0]}, "traubensaft": {"name": "Traubensaft", "erg": [0, 1, 0, 0]}, "apfel": {"name": "Apfel", "erg": [0, 1, 0, 0]}, "butter": {"name": "Butter", "erg": [0, 0, 1, 0]}, "walnuss": {"name": "Walnuss", "erg": [0, 0, 1, 1]}, "eiklar": {"name": "Eiklar", "erg": [0, 0, 0, 1]}, "milch": {"name": "Milch", "erg": [0, 0, 1, 1]}, "wasser": {"name": "Wasser (Blindprobe)", "erg": [0, 0, 0, 0]}}, "tests": ["staerke", "zucker", "fett", "eiweiss"]}</script>
+<h2>Arbeitsaufträge</h2>
+<ol>
+  <li>Führe alle Nachweise mit allen Lebensmitteln durch, bis deine Protokolltabelle vollständig ist.</li>
+  <li>Erkläre, wozu die Blindprobe mit Wasser dient.</li>
+  <li>Milch enthält Milchzucker. Erkläre, warum der Traubenzucker-Teststreifen trotzdem nichts anzeigt.</li>
+  <li>Vergleiche Kartoffel und Apfel. Beide enthalten Kohlenhydrate. Worin unterscheiden sie sich?</li>
+</ol>
+<h3>Grenzen des Modells</h3>
+<p>Im echten Versuch sind die Ergebnisse nicht immer so eindeutig. Viele Lebensmittel enthalten kleine Mengen weiterer Nährstoffe, die einen schwachen Farbumschlag zeigen können. Unreife Äpfel enthalten zum Beispiel auch etwas Stärke. Die Farben der Teststreifen hängen vom Hersteller ab.</p>
+
+  <nav class="weiter" aria-label="Navigation"><a href="../index.html">Zur Übersicht der Reihe</a></nav>
+</article>
+  </main>
+  <footer class="fuss">
+    <div class="huelle">
+      <p>Biologie, Klasse 6. Die Übungen speichern keine Daten und funktionieren ohne Anmeldung.</p>
+    </div>
+  </footer>
+</body>
+</html>

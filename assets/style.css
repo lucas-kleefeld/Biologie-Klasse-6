@@ -587,3 +587,36 @@ h1, h2 { overflow-wrap: break-word; }
 .sk-liste { margin: 1rem 0 2rem; }
 .sk-liste li { margin-bottom: 0.4rem; }
 .modell-steuerung.gesperrt { opacity: 0.45; }
+
+/* ---------- Reihe 3: Nahrung und Verdauung ---------- */
+.ill .tk { font-family: var(--schrift-text); font-size: 14px; fill: var(--tinte-weich); }
+.vd-bild { max-height: 640px; width: 100%; }
+.vd-teil { cursor: pointer; }
+.vd-teil:focus { outline: none; }
+.vd-teil:hover .kf, .vd-teil:focus-visible .kf { fill: var(--ill-gelb); }
+.vd-teil:hover .kf-s, .vd-teil:focus-visible .kf-s { stroke: var(--ill-gelb) !important; }
+.vd-teil.aktiv .kf { fill: var(--ill-gelb); stroke-width: 3.5; }
+.vd-teil.aktiv .kf-s { stroke: var(--ill-gelb) !important; }
+.vd-teil.richtig .kf { fill: var(--richtig-hell); }
+.vd-teil.richtig .kf-s { stroke: var(--richtig-hell) !important; }
+.vd-teil.falsch .kf { fill: var(--falsch-hell); }
+.vd-teil.falsch .kf-s { stroke: var(--falsch-hell) !important; }
+#vd-bissen { transition: cx .5s ease, cy .5s ease; }
+.vd-naehr { margin: 0.6rem 0; font-size: 0.95rem; }
+.vd-naehr td.vd-teilweise { background: var(--ill-gelb-weich); }
+.vd-naehr td.vd-fertig { background: var(--richtig-hell); }
+.vd-liste { margin: 1rem 0; }
+#lb .wahl { margin: 0.2rem 0 0.6rem; }
+#lb-bild { display: block; width: 100%; max-width: 520px; height: auto; margin: 0.6rem auto 0; }
+.lb-braun { fill: #a0682a; } .lb-blauschwarz { fill: #1d2240; }
+.lb-gruen { fill: #6cb36c; } .lb-blau { fill: #5c86c9; }
+.lb-fleck { fill: color-mix(in srgb, var(--ill-gelb) 55%, transparent); stroke: var(--tinte-weich); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.lb-tabelle td { text-align: center; font-weight: 700; font-size: 1.15rem; min-width: 3.5rem; }
+.lb-tabelle td.lb-plus { color: var(--richtig); background: var(--richtig-hell); }
+.lb-tabelle td.lb-minus { color: var(--tinte-weich); }
+#lb-ergebnis { margin-top: 0.8rem; background: var(--farbe-hell); border-radius: var(--radius); padding: 0.6rem 1rem; }
+.zo-flaeche { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 40rem) { .zo-flaeche { grid-template-columns: 1fr 1fr; } }
+.zo-flaeche svg { width: 100%; height: auto; border: 2px solid var(--linie); border-radius: var(--radius); }
+#zo-raster .zo-an { fill: var(--ill-rosa-tief); }
+#zo-raster .zo-aus { fill: var(--papier); stroke: var(--linie); stroke-width: 0.6; }

@@ -14,15 +14,19 @@ with open(os.path.join(REPO, "freigabe.json"), encoding="utf-8") as _f:
 FREI = {int(k.split()[-1]) for k, v in _FREI.items() if k.startswith("Reihe") and v is True}
 
 # ======================================================================
-# Daten der Reihen (bisher ausgearbeitet: Reihe 1)
+# Daten der Reihen (bisher ausgearbeitet: Reihen 1 und 3)
 # ======================================================================
 import zeichnungen1 as Z1
 from reihe1_texte import LERNTEXTE as LT1
 from reihe1_rest import AUFGABEN as AUF1, UEBUNGEN as UEB1, MODELLE as MOD1, TRAINING as TRAIN1
+import zeichnungen3 as Z3
+from reihe3_texte import LERNTEXTE as LT3
+from reihe3_rest import AUFGABEN as AUF3, UEBUNGEN as UEB3, MODELLE as MOD3, TRAINING as TRAIN3
 
 FIGUREN = {}
 FIGUREN.update(Z1.FIGUREN)
-FERTIG = {1}
+FIGUREN.update(Z3.FIGUREN)
+FERTIG = {1, 3}
 
 
 def figuren_einsetzen(text):
@@ -222,7 +226,12 @@ baue_reihe(1, LT1, AUF1, UEB1, MOD1,
            training=TRAIN1,
            training_text="Wiederhole die wichtigsten Inhalte der Reihe: Fachbegriffe, Sportverletzungen und das Erklären in ganzen Sätzen.")
 
-for _nr in (2, 3, 4, 5, 6):
+baue_reihe(3, LT3, AUF3, UEB3, MOD3,
+           "Was in unserer Nahrung steckt, wie eine ausgewogene Ernährung aussieht und welchen Weg die Nahrung durch den Körper nimmt, bis die Nährstoffe im Blut ankommen.",
+           training=TRAIN3,
+           training_text="Wiederhole die wichtigsten Inhalte der Reihe: Fachbegriffe, die Aufgaben der Verdauungsorgane und das Erklären in ganzen Sätzen.")
+
+for _nr in (2, 4, 5, 6):
     if _nr in FREI:
         gesperrt(_nr, "Diese Reihe wird gerade vorbereitet. Bald findest du hier Lerntexte, Übungen und Modelle.")
     else:

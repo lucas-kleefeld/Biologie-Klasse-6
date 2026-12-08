@@ -620,3 +620,9 @@ h1, h2 { overflow-wrap: break-word; }
 .zo-flaeche svg { width: 100%; height: auto; border: 2px solid var(--linie); border-radius: var(--radius); }
 #zo-raster .zo-an { fill: var(--ill-rosa-tief); }
 #zo-raster .zo-aus { fill: var(--papier); stroke: var(--linie); stroke-width: 0.6; }
+
+/* Infotexte: Umschalter ausführlich / einfache Sprache */
+.fassung-wahl { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.6rem; }
+.fassung-wahl .knopf[aria-pressed="false"] { background: transparent; color: var(--tinte); box-shadow: none; }
+.fassung-wahl .knopf[aria-pressed="true"] { opacity: 1; }
+.fassung[hidden] { display: none; }

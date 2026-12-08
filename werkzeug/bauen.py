@@ -160,7 +160,7 @@ def baue_reihe(nr, lerntexte, aufgaben, uebungen, modelle, kopftext, training=No
   <nav class="weiter" aria-label="Weitere Infotexte">{links[0]}{links[1]}</nav>
 </article>"""
         seite(f"{ordner}/infotexte/{it['slug']}.html", it["titel"], inhalt, reihe=nr,
-              krumen=[(name, "../index.html"), ("Infotext", None)], beschreibung=it["kurz"])
+              krumen=[(name, "../index.html"), ("Infotext", None)], beschreibung=it["kurz"], skripte=["assets/fassung.js"])
 
     aufg = [{"slug": lt["slug"], "titel": lt["titel"], "kurz": f'{len(aufgaben[lt["slug"]])} Aufgaben, druckbar als Arbeitsblatt'} for lt in lerntexte]
     modelle_k = [dict(m, titel=kurztitel(m["titel"])) for m in modelle]
@@ -254,7 +254,7 @@ baue_reihe(3, LT3, AUF3, UEB3, MOD3,
            training=TRAIN3,
            training_text="Wiederhole die wichtigsten Inhalte der Reihe: Fachbegriffe, die Aufgaben der Verdauungsorgane und das Erklären in ganzen Sätzen.",
            infotexte=IT3,
-           infotexte_text="Kurze Texte in einfacher Sprache zu jeder Nährstoffgruppe. Sie sind die Grundlage für eure Präsentationen.")
+           infotexte_text="Ein Infotext zu jeder Nährstoffgruppe als Grundlage für eure Präsentationen. Jeden Text gibt es ausführlich oder in einfacher Sprache mit Stichpunkten.")
 
 for _nr in (2, 4, 5, 6):
     if _nr in FREI:

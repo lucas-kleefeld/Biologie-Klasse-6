@@ -21,6 +21,7 @@ from reihe1_texte import LERNTEXTE as LT1
 from reihe1_rest import AUFGABEN as AUF1, UEBUNGEN as UEB1, MODELLE as MOD1, TRAINING as TRAIN1
 import zeichnungen3 as Z3
 from reihe3_texte import LERNTEXTE as LT3
+from reihe3_infotexte import INFOTEXTE as IT3
 from reihe3_rest import AUFGABEN as AUF3, UEBUNGEN as UEB3, MODELLE as MOD3, TRAINING as TRAIN3
 
 FIGUREN = {}
@@ -71,7 +72,7 @@ def gesperrt(nr, text):
           reihe=nr, krumen=[(name, None)], beschreibung=f"Unterrichtsreihe {name}")
 
 
-def baue_reihe(nr, lerntexte, aufgaben, uebungen, modelle, kopftext, training=None, training_text="", vorwort="", training_titel="Wiederholen und vertiefen"):
+def baue_reihe(nr, lerntexte, aufgaben, uebungen, modelle, kopftext, training=None, training_text="", vorwort="", training_titel="Wiederholen und vertiefen", infotexte=None, infotexte_text=""):
     ordner, name = REIHEN[nr]
     alle_uebungen = uebungen + (training or [])
     if nr not in FREI:
@@ -144,6 +145,23 @@ def baue_reihe(nr, lerntexte, aufgaben, uebungen, modelle, kopftext, training=No
         seite(f"{ordner}/modelle/{m['slug']}.html", m["titel"], inhalt, reihe=nr,
               krumen=[(name, "../index.html"), ("Modell", None)], beschreibung=m["kurz"], skripte=m.get("skripte", []))
 
+    for i, it in enumerate(infotexte or []):
+        vor = infotexte[i - 1] if i > 0 else None
+        nach = infotexte[i + 1] if i < len(infotexte) - 1 else None
+        links = [f'<a href="{vor["slug"]}.html">Zurück: {html.escape(vor["titel"])}</a>' if vor else '<span></span>',
+                 f'<a href="{nach["slug"]}.html">Weiter: {html.escape(nach["titel"])}</a>' if nach else '<a href="../index.html">Zur Übersicht der Reihe</a>']
+        inhalt = f"""
+<article class="spalte lerntext">
+  <div class="uebung-kopf">{Z.symbol(it["slug"])}<h1>{html.escape(it["titel"])}</h1></div>
+{it["inhalt"]}
+  <div class="knopfreihe nicht-drucken">
+    <button class="knopf leise" type="button" onclick="window.print()">Infotext drucken</button>
+  </div>
+  <nav class="weiter" aria-label="Weitere Infotexte">{links[0]}{links[1]}</nav>
+</article>"""
+        seite(f"{ordner}/infotexte/{it['slug']}.html", it["titel"], inhalt, reihe=nr,
+              krumen=[(name, "../index.html"), ("Infotext", None)], beschreibung=it["kurz"])
+
     aufg = [{"slug": lt["slug"], "titel": lt["titel"], "kurz": f'{len(aufgaben[lt["slug"]])} Aufgaben, druckbar als Arbeitsblatt'} for lt in lerntexte]
     modelle_k = [dict(m, titel=kurztitel(m["titel"])) for m in modelle]
     training_html = ""
@@ -159,7 +177,12 @@ def baue_reihe(nr, lerntexte, aufgaben, uebungen, modelle, kopftext, training=No
     <p class="hinweis">In dieser Reihenfolge lesen. Jeder Text baut auf dem vorherigen auf.</p>
     {liste(lerntexte, "lerntexte")}
   </section>
-  <section class="bereich" aria-labelledby="b-mo">
+{(f'''  <section class="bereich" aria-labelledby="b-it">
+    <h2 id="b-it">Infotexte zu den Nährstoffgruppen</h2>
+    <p class="hinweis">{infotexte_text}</p>
+    {liste(infotexte, "infotexte", mit_nr=False)}
+  </section>
+''' if infotexte else "")}  <section class="bereich" aria-labelledby="b-mo">
     <h2 id="b-mo">Modelle</h2>
     <p class="hinweis">Zum Ausprobieren und Verstehen.</p>
     {liste(modelle_k, "modelle", mit_nr=False)}
@@ -229,7 +252,9 @@ baue_reihe(1, LT1, AUF1, UEB1, MOD1,
 baue_reihe(3, LT3, AUF3, UEB3, MOD3,
            "Was in unserer Nahrung steckt, wie eine ausgewogene Ernährung aussieht und welchen Weg die Nahrung durch den Körper nimmt, bis die Nährstoffe im Blut ankommen.",
            training=TRAIN3,
-           training_text="Wiederhole die wichtigsten Inhalte der Reihe: Fachbegriffe, die Aufgaben der Verdauungsorgane und das Erklären in ganzen Sätzen.")
+           training_text="Wiederhole die wichtigsten Inhalte der Reihe: Fachbegriffe, die Aufgaben der Verdauungsorgane und das Erklären in ganzen Sätzen.",
+           infotexte=IT3,
+           infotexte_text="Kurze Texte in einfacher Sprache zu jeder Nährstoffgruppe. Sie sind die Grundlage für eure Präsentationen.")
 
 for _nr in (2, 4, 5, 6):
     if _nr in FREI:

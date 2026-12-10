@@ -24,15 +24,13 @@ from reihe3_texte import LERNTEXTE as LT3
 from reihe3_infotexte import INFOTEXTE as IT3
 import praesentieren as P
 seite("praesentieren.html", "So gelingt eure Präsentation", P.inhalt([
-    ("Titelfolie", "Name der Nährstoffgruppe, ein großes Bild, eure Namen"),
-    ("Gliederung", "Worüber sprecht ihr?"),
-    ("Was ist das?", "Was gehört zu dieser Nährstoffgruppe?"),
-    ("Wo steckt es drin?", "Lebensmittel mit Bildern"),
-    ("Wofür braucht der Körper es?", "Liefert es Energie?"),
-    ("Zu wenig oder zu viel", "Was passiert dann?"),
-    ("Versuch oder Wusstest du?", "Etwas zum Zeigen oder Staunen"),
-    ("Das Wichtigste", "zwei bis drei Sätze und eine Quizfrage an die Klasse"),
-    ("Quellen", "Woher sind eure Infos und Bilder?"),
+    ("Titelfolie", "Nährstoffgruppe, Bild, eure Namen"),
+    ("Was ist das?", ""),
+    ("Wo steckt es drin?", ""),
+    ("Wofür braucht der Körper es?", ""),
+    ("Zu wenig oder zu viel", ""),
+    ("Versuch oder Wusstest du?", "und eine Quizfrage"),
+    ("Quellen", ""),
 ], "euer Thema"), krumen=[("So gelingt eure Präsentation", None)], beschreibung="Worauf es bei einer Präsentation mit Vortrag ankommt")
 from reihe3_rest import AUFGABEN as AUF3, UEBUNGEN as UEB3, MODELLE as MOD3, TRAINING as TRAIN3
 

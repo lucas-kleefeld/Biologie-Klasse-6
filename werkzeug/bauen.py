@@ -22,6 +22,18 @@ from reihe1_rest import AUFGABEN as AUF1, UEBUNGEN as UEB1, MODELLE as MOD1, TRA
 import zeichnungen3 as Z3
 from reihe3_texte import LERNTEXTE as LT3
 from reihe3_infotexte import INFOTEXTE as IT3
+import praesentieren as P
+seite("praesentieren.html", "So gelingt eure Präsentation", P.inhalt([
+    ("Titelfolie", "Name der Nährstoffgruppe, ein großes Bild, eure Namen"),
+    ("Gliederung", "Worüber sprecht ihr?"),
+    ("Was ist das?", "Was gehört zu dieser Nährstoffgruppe?"),
+    ("Wo steckt es drin?", "Lebensmittel mit Bildern"),
+    ("Wofür braucht der Körper es?", "Liefert es Energie?"),
+    ("Zu wenig oder zu viel", "Was passiert dann?"),
+    ("Versuch oder Wusstest du?", "Etwas zum Zeigen oder Staunen"),
+    ("Das Wichtigste", "zwei bis drei Sätze und eine Quizfrage an die Klasse"),
+    ("Quellen", "Woher sind eure Infos und Bilder?"),
+], "euer Thema"), krumen=[("So gelingt eure Präsentation", None)], beschreibung="Worauf es bei einer Präsentation mit Vortrag ankommt")
 from reihe3_rest import AUFGABEN as AUF3, UEBUNGEN as UEB3, MODELLE as MOD3, TRAINING as TRAIN3
 
 FIGUREN = {}
@@ -155,6 +167,7 @@ def baue_reihe(nr, lerntexte, aufgaben, uebungen, modelle, kopftext, training=No
   <div class="uebung-kopf">{Z.symbol(it["slug"])}<h1>{html.escape(it["titel"])}</h1></div>
 {it["inhalt"]}
   <div class="knopfreihe nicht-drucken">
+    <a class="knopf" href="../../praesentieren.html">So gelingt eure Präsentation</a>
     <button class="knopf leise" type="button" onclick="window.print()">Infotext drucken</button>
   </div>
   <nav class="weiter" aria-label="Weitere Infotexte">{links[0]}{links[1]}</nav>
@@ -179,7 +192,7 @@ def baue_reihe(nr, lerntexte, aufgaben, uebungen, modelle, kopftext, training=No
   </section>
 {(f'''  <section class="bereich" aria-labelledby="b-it">
     <h2 id="b-it">Infotexte zu den Nährstoffgruppen</h2>
-    <p class="hinweis">{infotexte_text}</p>
+    <p class="hinweis">{infotexte_text} <a href="../praesentieren.html">So gelingt eure Präsentation</a></p>
     {liste(infotexte, "infotexte", mit_nr=False)}
   </section>
 ''' if infotexte else "")}  <section class="bereich" aria-labelledby="b-mo">

@@ -626,3 +626,10 @@ h1, h2 { overflow-wrap: break-word; }
 .fassung-wahl .knopf[aria-pressed="false"] { background: transparent; color: var(--tinte); box-shadow: none; }
 .fassung-wahl .knopf[aria-pressed="true"] { opacity: 1; }
 .fassung[hidden] { display: none; }
+
+/* Anleitung Präsentieren */
+.checkliste { list-style: none; padding-left: 0; }
+.checkliste li { margin: .35rem 0; }
+.checkliste label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+.checkliste input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; flex: none; }
+.folienplan li { margin: .3rem 0; }
